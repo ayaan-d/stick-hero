@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Stick Hero</title>
+    <meta name="description" content="A tiny stick hero game. Hold to grow the stick, release to drop it." />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=VT323&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem("theme") === "sepia") return;
+        } catch (e) {}
+        document.documentElement.setAttribute("data-theme", "dark");
+      })();
+    </script>
+  </head>
+  <body>
+    <!-- Horizon theme toggle (sun sets behind the horizon in dark mode) -->
+    <aside class="theme-corner" aria-label="Theme switcher">
+      <button type="button" id="theme-toggle" class="horizon" aria-label="Switch to dark mode" aria-pressed="false">
+        <svg viewBox="0 0 32 32" width="1em" height="1em" aria-hidden="true" fill="currentColor">
+          <defs>
+            <clipPath id="horizon-clip"><path d="M0 0h32v29h-32z" /></clipPath>
+          </defs>
+          <path d="M30.7 29.9H1.3c-.7 0-1.3.5-1.3 1.1 0 .6.6 1 1.3 1h29.3c.7 0 1.3-.5 1.3-1.1.1-.5-.5-1-1.2-1z" />
+          <g clip-path="url(#horizon-clip)">
+            <path class="horizon-sun" d="M16 8.8c-3.4 0-6.1 2.8-6.1 6.1s2.7 6.3 6.1 6.3 6.1-2.8 6.1-6.1-2.7-6.3-6.1-6.3zm13.3 11L26 15l3.3-4.8c.3-.5.1-1.1-.5-1.2l-5.7-1-1-5.7c-.1-.6-.8-.8-1.2-.5L16 5.1l-4.8-3.3c-.5-.4-1.2-.1-1.3.4L8.9 8 3.2 9c-.6.1-.8.8-.5 1.2L6 15l-3.3 4.8c-.3.5-.1 1.1.5 1.2l5.7 1 1 5.7c.1.6.8.8 1.2.5L16 25l4.8 3.3c.5.3 1.1.1 1.2-.5l1-5.7 5.7-1c.7-.1.9-.8.6-1.3zM16 22.5A7.6 7.6 0 0 1 8.3 15c0-4.2 3.5-7.5 7.7-7.5s7.7 3.4 7.7 7.5c0 4.2-3.4 7.5-7.7 7.5z" />
+          </g>
+        </svg>
+      </button>
+    </aside>
+
+    <main>
+      <div class="game" id="game">
+        <canvas id="canvas" role="img" aria-label="Stick hero game. Hold space to grow the stick, release to drop it."></canvas>
+        <p class="message" id="message" role="status">hold to grow, release to drop</p>
+      </div>
+
+      <p class="score">
+        <span>SCORE <span id="score">00000</span></span>
+        <span class="best">HI <span id="best">00000</span></span>
+      </p>
+    </main>
+
+    <script src="game.js"></script>
+  </body>
+</html>
